@@ -17,7 +17,7 @@ tags: [research, 4DGS, dynamic-scene, native-4D-primitive, 4DSH, real-time-rende
 
 ## 동기 — 동적 NVS 두 갈래의 한계
 (출처: [[2026-06-20-native4DGS-논문]])
-- **① 암시적 6D plenoptic**(MLP·grid·저랭크 분해; K-Planes·HexPlane): 모션을 명시 안 함 → 공유 파라미터 간섭, 상관 활용 약함.
+- **① 암시적 6D plenoptic**(MLP·grid·저랭크 분해; [[HexPlane-KPlanes|K-Planes·HexPlane]]): 모션을 명시 안 함 → 공유 파라미터 간섭, 상관 활용 약함.
 - **② canonical+motion/deformation**([[Deformable3DGS]]·[[4DGS]]·DynMF): 모션 명시하나 **global tracking 모호성**·특이점 → sudden appear/disappear 같은 복잡 실세계서 한계.
 - **본 논문**: 모션 구성에 **최소 가정**. 시공간을 동등하게 다루는 native 4D primitive → versatile·확장 가능.
 

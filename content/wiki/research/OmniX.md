@@ -47,4 +47,5 @@ tags: [research, 4D-reconstruction, feed-forward, point-trajectory, 3D-point-tra
 - **핵심 교차**: [[ShapeOfMotion]] — **궤적 변환 정식화를 명시 인용**(§3.1). 최적화 기반 SE(3) 모션 기저를 **feed-forward 궤적장 기저**로 옮긴 셈 → per-scene 최적화 없이 dense 궤적 확보. 두 노트가 "저차원 모션 기저" 아이디어의 최적화↔feed-forward 양단.
 - **트래킹(개념, 다른 영역)**: [[장거리-point-tracking]] — TAPVid-3D 평가·SpatialTracker/CoTracker 대비군의 개념 앵커. OmniX는 **반복 트래킹 없이 dense 회귀**로 전환한 사례.
 - **개념(다른 영역)**: [[Transformer]]·[[ViT]] — 백본·cross-attention·deformable 샘플링 / [[위치인코딩-positional-encoding]] — 타임스탬프 sinusoidal 인코딩(식 4 변조) / [[SfM-COLMAP]] — 대체 대상인 전통 포즈 추정.
+- **territory 중첩(research)**: [[Any4D]] — 같은 "dense 3D 모션을 단일 forward로" 주장(2025.12). 파라미터화가 다르다(본 노트=전 픽셀 3D 궤적장 / Any4D=첫 뷰 기준 scene flow + 전역 metric scale). 벤치마크도 Any4D는 TAPVid-3D에서 ADT를 제외하고 재구성해 **직접 비교 불가** — 범위 차이지 모순 아님(§E).
 - **출처 메타**: [[2026-07-27-OmniX-논문]]

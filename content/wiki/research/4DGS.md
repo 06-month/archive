@@ -45,6 +45,7 @@ tags: [research, 4DGS, dynamic-scene, deformation-field, HexPlane, real-time-ren
 ## 관련
 - **기반**: [[3D-Gaussian-Splatting]] — 정적 GS의 미분 splatting 토대. 본 논문은 그 동적(4D) 확장.
 - **개념(다른 영역)**: [[Radiance Field-Volume Rendering]] — $\alpha$-blending 공유 / [[위치인코딩-positional-encoding]] — HexPlane 다해상도 평면이 공간 위치 인코딩과 같은 계열 / [[SfM-COLMAP]] — 정준 가우시안 초기화.
-- **선행/대조**: [[NeRF]]·HexPlane·K-Planes(변형장 인코더의 뿌리) / **Dynamic3DGS**(per-frame $O(tN)$) 대비 압축.
+- **선행/대조**: [[NeRF]]·[[HexPlane-KPlanes|HexPlane·K-Planes]](변형장 인코더의 뿌리 — 개념 상세는 해당 노트) / **Dynamic3DGS**(per-frame $O(tN)$) 대비 압축.
+- **후속의 직접 반박**: [[E-D3DGS]](2024) — 본 논문에 **최대 해상도 2배의 fine feature grid를 추가해도 개선이 미미**함을 보여, 병목이 격자 해상도가 아니라 **좌표 기반 변형장 설계 자체**라고 주장. 변형 입력에서 좌표를 빼고 가우시안별 임베딩으로 대체해 N3DV 30.71→31.31(단 학습은 50분→1h52m). 논문 본문에선 본 노트를 **"4DGaussians"** 로 표기.
 - **동시기·후속 동적 GS**: [[Deformable3DGS]](MLP 변형, 동시기) · [[SpacetimeGS]](가우시안별 시간 추적) · [[Ex4DGS]]·[[3D-4DGS]]·[[Relaxed-Rigidity-동적GS]](최적화 기반) · [[4DGT]]·[[DGS-LRM]]·[[MoVieS]]·[[StreamSplat]](feed-forward 4D) — 모두 본 deformation-field 패러다임을 baseline/계보로 참조.
 - **출처 메타**: [[2026-06-20-4DGS-논문]]

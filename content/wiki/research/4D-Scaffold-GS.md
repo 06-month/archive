@@ -13,7 +13,8 @@ tags: [research, 3DGS, dynamic, 4D-gaussian, anchor, storage-efficiency, tempora
 **한 줄 요약**: 4D 가우시안은 화질·속도가 좋지만 **10초 영상에 6GB**를 쓴다. 기존 해법은 가우시안 **수를 줄여** 저장을 아꼈고 그 대가로 동적 영역이 뭉개졌다. 본 논문은 반대로 **수는 충분히 유지**하되 격자 정렬된 **4D anchor 특징으로 압축**하고, 시간 커버리지를 반영한 **dynamic-aware anchor growing**으로 부족한 동적 영역에 anchor를 배분한다. 동적 영역 화질 SOTA를 실용적 저장비용에 달성. (출처: [[2026-08-01-4DScaffold-GS-논문]])
 
 ## 문제의식
-- 동적 GS의 두 갈래: **변형 기반**([[Deformable3DGS]]·E-D3DGS·Grid4D — 저장은 작지만 느리고 화질↓) vs **4D 가우시안 직접 최적화**([[4DGS]]·STG·Ex4DGS — 화질·속도↑ but 저장 폭증).
+- 동적 GS의 두 갈래: **변형 기반**([[Deformable3DGS]]·[[E-D3DGS]]·Grid4D — 저장은 작지만 느리고 화질↓) vs **4D 가우시안 직접 최적화**([[4DGS]]·STG·Ex4DGS — 화질·속도↑ but 저장 폭증).
+  > 단서: 저자 일부(Seoha Kim·Jeongmin Bae·Youngjung Uh)가 [[E-D3DGS]] 공저자다. E-D3DGS 자체는 N3DV 31.31@35MB·74.5fps로 "느리고 화질↓" 요약에 들어맞지 않으므로, 이 분류는 **변형 기반 계열 일반**에 대한 서술로 읽을 것.
 - 기존 저장 절감(복잡한 모션 모델링·공격적 pruning·모션 보간)은 **동적 영역의 가우시안까지 제거**해 표현력을 희생.
 - 게다가 [[Scaffold-GS]]의 anchor growing을 그대로 4D에 가져오면(**Scaff-naive**) 실패한다 — 원 전략은 **모든 프레임에 걸쳐 그래디언트를 평균**하는데, 4D에선 각 anchor가 **특정 시간 구간에만 활성**이라 짧게 등장하는 동적 영역이 분모 $N$에 눌려 신호를 못 받는다.
 

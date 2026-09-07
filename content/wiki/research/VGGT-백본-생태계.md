@@ -20,6 +20,15 @@ tags: [research, MOC, VGGT, index, feed-forward]
 
 ## ② 동적 분리·스트리밍 (기하 그대로, 모션 추가)
 - [[MoRe]] — VGGT 위 attention-forcing 모션분리 + grouped causal attention 스트리밍 + BA-like refinement. (2026)
+- [[StreamVGGT]] — 전역 self-attention을 **temporal causal**로 치환 + 과거 K·V 캐시, VGGT를 **교사로 증류**. 온라인 저지연. (2026.03)
+- [[InfiniteVGGT]] — StreamVGGT 위 **학습 불필요** KV 캐시 pruning(key 다양성·FlashAttention 호환) → 유계 메모리로 무한 스트림. Long3D 벤치마크. (2026.01)
+- [[Any4D]] — VGGT의 alternating attention 백본으로 **metric 4D**(egocentric/allocentric 인수분해 + 멀티모달 입력). 초기화는 MapAnything. (2025.12)
+
+## ④ 입력 모달리티 확장 (백본 그대로, 받는 신호를 넓힘)
+- [[OmniVGGT]] — GeoAdapter로 깊이·intrinsic·포즈를 **임의 개수** 주입. 카메라는 zero-conv 점진 주입(전역 속성이라 표현 공간이 깨짐), 깊이는 직접 덧셈. 확률적 배정 학습으로 RGB-only도 VGGT 상회. (2025.11)
+
+## ⑤ 의미·장면 이해 (기하 + semantics 공동 학습)
+- [[IGGT]] — VGGT에 **Instance Head 병렬 추가**, 기하 특징을 K·V로 쓰는 window cross-attention + 3D 일관 대조 학습. 인스턴스 마스크를 접점으로 임의 VLM/LMM 연결. (2025.10)
 
 ## ③ Gaussianize (VGGT 피처 → 3D/4D 가우시안 예측)
 - [[MoVieS]] — VGGT 기반 **per-pixel** dynamic splatter pixel, NVS·깊이·tracking 통합 1초. (2026)
@@ -27,11 +36,16 @@ tags: [research, MOC, VGGT, index, feed-forward]
 - [[C4G]] — C3G를 **4D(시간 조건 query)**로 확장, 2K 가우시안·포즈 불필요·VDM refine. (2026)
 - [[NeoVerse]] — VGGT를 "Gaussianize" + 양방향 모션 → pose-free feed-forward **4DGS 복원 + 영상 생성** 하이브리드 4D 세계모델. (2026)
 
+## ⑥ 잠재공간 생성 (백본 특징을 예측 대상이 아니라 **생성이 벌어질 공간**으로)
+- [[LatentRFM]] — VGGT 인코더·DPT 헤드를 **모두 동결**하고, DPT 입력 잠재가 LayerNorm 때문에 **네 zero-mean 초구의 곱다양체**임을 밝혀 그 위에서 조건부 **리만 flow matching**을 돈다. unposed 컨텍스트 임의 개수 + 목표 포즈 하나로 미관측 영역까지 생성. 하류 표현(가우시안·메시·비디오 VAE)에 커밋하지 않는 것이 ③ Gaussianize 계열과의 결정적 차이. (2026.07)
+  > 동시기 **Gen3R·VGGT-World·GLD**도 같은 잠재를 노리지만 셋 다 **유클리드 벡터로 취급**한다(vault 노트 없음 — 데이터 갭).
+
 ## 대비 (VGGT 백본 아님 — 혼동 주의)
 - [[NoPoSplat]] — pose-free generalizable 3DGS이나 백본은 **MASt3R** init(VGGT 아님). C3G가 `VGGT+NoPo`로 백본만 VGGT로 바꿔 비교.
 - [[DUSt3R]]·[[MASt3R]] — VGGT의 **선행(ancestor)**, 후속 아님. pairwise pointmap + 후처리 최적화.
 
 ## 관련
 - **개념(다른 영역)**: [[DINO]] — VGGT(DINOv2)·VGGT-Ω(DINOv3) 토큰화 백본의 뿌리 / [[Transformer]]·[[ViT]] — Alternating-Attention·query token의 토대.
-- **표현(research)**: [[3D-Gaussian-Splatting]] — ③ Gaussianize 계열의 출력 표현.
+- **표현(research)**: [[3D-Gaussian-Splatting]] — ③ Gaussianize 계열의 출력 표현. ⑥은 **표현을 고르지 않는다**는 점이 대비축.
+- **생성 도구(다른 영역)**: [[flow-matching-생성prior]] — ⑥의 수학적 토대(리만 확장 포함).
 - **전체 카탈로그**: `index.md`(클러스터별) — 본 MOC는 그 중 VGGT 의존 노드만 축으로 재편.

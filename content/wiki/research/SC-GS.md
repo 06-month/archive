@@ -36,7 +36,7 @@ tags: [research, 3DGS, dynamic, sparse-control-points, ARAP, motion-editing, def
 - **부정확한 카메라 포즈에 취약**(HyperNeRF류 데이터셋서 실패). specular 효과 미처리(Spec-Gaussian 결합이 future work). 동적 객체의 블러도 미고려.
 
 ## 관련
-- **계보(research)**: [[3D-Gaussian-Splatting]]의 동적 확장. [[Deformable3DGS]] — 가우시안마다 MLP 변형을 거는 선행작으로, SC-GS는 이를 **제어점으로 희소화**해 속도·일반화 개선. [[4DGS]] — 동시기 HexPlane 변형장 비교군.
+- **계보(research)**: [[3D-Gaussian-Splatting]]의 동적 확장. [[Deformable3DGS]] — 가우시안마다 MLP 변형을 거는 선행작으로, SC-GS는 이를 **제어점으로 희소화**해 속도·일반화 개선. [[4DGS]] — 동시기 [[HexPlane-KPlanes|HexPlane]] 변형장 비교군.
 - **모션 기저 계열(research)**: [[ShapeOfMotion]] — SE(3) 모션 기저를 쓰는 같은 발상(SC-GS는 제어점, ShapeOfMotion은 전역 기저 $B{=}10$) / [[MoSca]] — ARAP + 희소 그래프 노드로 확장한 후속 계열.
 - **개념(다른 영역)**: [[구면조화함수-SH]] — 가우시안 시점의존 색 / [[Radiance Field-Volume Rendering]] — α-blending image formation / [[SfM-COLMAP]] — 카메라 포즈(본 논문의 취약점).
 - **출처 메타**: [[2026-08-01-SC-GS-논문]]

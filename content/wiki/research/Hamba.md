@@ -31,5 +31,5 @@ tags: [research, Hamba, hand-mesh, MANO, mamba, graph, SSM, monocular]
 
 ## 관련
 - **개념 핵심**: [[Mamba-선형시간시퀀스]]·[[SSM]] (SSM/스캔), [[MANO]](출력), [[ViT]](백본) (concepts)
-- **대조/계보**: [[HaMeR]](attention 기반 SOTA, Hamba가 능가) · [[WiLoR]] · [[HMR]]
+- **대조/계보**: [[HaMeR]](attention 기반 선행 최고 성능 — FreiHAND PA-MPVPE 5.7·HO3Dv2/v3 리더보드 기준 2024, Hamba가 5.5/7.5/6.9로 갱신) · [[WiLoR]] · [[HMR]]
 - **출처 메타**: [[2026-06-13-Hamba-논문]]

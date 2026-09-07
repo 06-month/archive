@@ -63,4 +63,5 @@ tags: [research, 3D-reconstruction, feed-forward, transformer, camera-pose, dept
 - **개념(다른 영역)**: [[Transformer]]·[[ViT]] — AA 백본의 토대 / [[SfM-COLMAP]] — VGGT가 대체·가속하려는 전통 SfM 파이프라인 / [[장거리-point-tracking]] — CoTracker2식 트래킹 헤드·TAP-Vid 평가의 개념 앵커.
 - **응용 연결**: [[3D-Gaussian-Splatting]] — 포인트맵은 3DGS 초기화로 직결되는 over-parameterized 표현.
 - **후속 생태계(MOC)**: [[VGGT-백본-생태계]] — VGGT를 백본으로 쓰는 후속작(스케일업·Gaussianize·4D 세계모델) 지도.
+- **잠재공간의 성질(research)**: [[LatentRFM]] — 본 모델의 DPT 헤드 입력 토큰이 층별 LayerNorm 때문에 **네 zero-mean 초구의 곱다양체** 위에 놓인다는 관찰. VGGT를 쓰는 쪽에서 유클리드 가정으로 이 잠재를 다루면(확산·flow matching) mode collapse가 난다는 실증이 딸려 있어, VGGT 특징을 생성모델에 넘길 때 알아둘 제약.
 - **출처 메타**: [[2026-06-16-VGGT-논문]]

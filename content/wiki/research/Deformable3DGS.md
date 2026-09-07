@@ -20,7 +20,7 @@ tags: [research, 4DGS, dynamic-scene, deformation-field, monocular, real-time-re
 
 ### 변형장 = 순수 MLP (격자 X)
 - MLP $F_\theta$: 8 FC layer(ReLU, hidden 256) + NeRF식 4번째 layer skip-concat → 위치·회전·스케일 3-head. 저장 **+2MB**.
-- **왜 grid/plane(HexPlane·K-Planes)을 안 쓰나**: 격자법은 **low-rank 가정**에 기댐. 동적 장면은 정적보다 **high-rank**이고 explicit point 렌더가 rank를 더 키워 → 격자 상한에 막힘. ⇒ implicit MLP 선택. **이 점이 [[4DGS]](HexPlane 격자 사용)와의 핵심 분기.**
+- **왜 grid/plane([[HexPlane-KPlanes|HexPlane·K-Planes]])을 안 쓰나**: 격자법은 **low-rank 가정**에 기댐. 동적 장면은 정적보다 **high-rank**이고 explicit point 렌더가 rank를 더 키워 → 격자 상한에 막힘. ⇒ implicit MLP 선택. **이 점이 [[4DGS]](HexPlane 격자 사용)와의 핵심 분기.**
 
 ### Annealing Smooth Training (AST)
 - 실세계 데이터의 **부정확 COLMAP 포즈** → 시간보간 시 프레임 간 jitter·overfitting. 해법: 시간 입력에 **선형 감쇠 가우시안 노이즈** $X(i)=N(0,1)\cdot\beta\cdot\Delta t\cdot(1-i/\tau)$ 를 더함($\beta=0.1$, $\tau\approx$20k).
@@ -40,6 +40,7 @@ tags: [research, 4DGS, dynamic-scene, deformation-field, monocular, real-time-re
 - **기반**: [[3D-Gaussian-Splatting]] — 정적 GS의 미분 래스터화 토대. 본 논문은 그 단안 동적 확장.
 - **개념(다른 영역)**: [[위치인코딩-positional-encoding]] — 변형장 입력 $\gamma(x),\gamma(t)$ 에 직접 사용(고주파 디테일 향상) / [[Radiance Field-Volume Rendering]] — $\alpha$-blending image formation / [[SfM-COLMAP]] — 초기화 + 포즈(부정확성이 본 논문 핵심 난점).
 - **동시기·대조**: [[4DGS]](Wu et al.) — 같은 canonical+deformation이나 **MLP vs HexPlane** 인코더로 분기, 서로 concurrent 인용 / [[NeRF]]·D-NeRF·Nerfies·HyperNeRF(implicit 변형장 선행).
+- **후속의 대안 설계**: [[E-D3DGS]](2024) — 본 논문의 "격자는 low-rank라 안 된다 → implicit MLP" 처방을 한 걸음 더 밀어 **좌표 입력 자체를 제거**하고 가우시안별 임베딩 $z_g$로 대체. 좌표를 다시 주입하면 성능이 떨어짐을 ablation으로 보임. HyperNeRF에서 22.40 → 25.43. 논문 본문에선 본 노트를 **"D3DGS"** 로 표기.
 - **후속 동적 GS**: [[SpacetimeGS]]·[[Ex4DGS]]·[[3D-4DGS]]·[[Relaxed-Rigidity-동적GS]](최적화 기반) / [[DGS-LRM]]·[[4DGT]](feed-forward) — 모두 deformation/명시 4D 계보.
 - **직접 baseline으로 인용됨**: [[ShapeOfMotion]] — 본 논문(D-3DGS)을 단안 4D 비교군으로 삼아, **변형장 대신 SE(3) 모션 기저**로 영속 궤적을 얻는 대안을 제시(큰 모션서 D-3DGS의 구조 붕괴·블러를 지적).
 - **출처 메타**: [[2026-06-20-Deformable3DGS-논문]]

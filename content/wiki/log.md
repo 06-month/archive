@@ -361,3 +361,161 @@ wiki의 시간순 append-only 기록. 최근 항목: `grep "^## \[" log.md | tai
 - **주목할 교차**: [[4D-Scaffold-GS]]·[[ATSplat]]은 **같은 연세대 그룹**(In Cho·Seon Joo Kim 공저)의 "어디에 용량을 더 줄 것인가"라는 동일 질문의 두 답 — 전자는 **최적화 기반 시간 커버리지 보정 그래디언트**, 후자는 **feed-forward 학습된 불확실도**. 양 노트에 상호 링크. [[SC-GS]]·[[MoSca]]·[[ShapeOfMotion]]은 **희소 모션 기저** 3계열(제어점/그래프 노드/전역 SE(3) 기저)로 묶어 index 계보줄에 명시.
 - index: 동적 GS 계보줄에 "모션 기저 분해"·"anchor 압축" 패러다임 추가 + 항목 3줄, feed-forward 클러스터에 ATSplat 1줄, _sources_ 4건 등재.
 - 압축: 각 1596/1835/2556/2174줄 → 노트 ~50줄(각 ≤200·직접인용 ≤3·cross-link 타영역 ≥1). 미처리 raw 0.
+
+## [2026-08-10] ingest | E-D3DGS (가우시안별 임베딩 기반 변형)
+- 멱등성 가드: `raw/ED3DGS.md`(1570줄, 22p) — log·sources 미등재 → 처음 ingest. 본문 §1~5 + References + **Appendix A·B 전체 통독**. [통과] / research(동적 GS 모션 표현 뿌리).
+- **[[E-D3DGS]]**(연세대·ETRI, arXiv:2404.03613v5 2024-07-26): 변형장에서 **좌표를 제거**. 3DGS는 단일 좌표장이 아니라 가우시안 중심 장들의 혼합이므로 변형도 가우시안마다 정의되어야 한다는 진단 → $\mathcal{F}_\theta:(z_g\in\mathbb{R}^{32}, z_t\in\mathbb{R}^{256})\to(\Delta x,\Delta r,\Delta s,\Delta\sigma,\Delta Y)$. 시간 격자 $Z$를 **1/5 downsample**한 것을 coarse 디코더에 넣어 느린/빠른 모션 분해(Fig.7 색 시각화로 검증). 임베딩 KNN(k=20) 평활 정규화가 물리 기반 강체 정규화(Luiten)보다 우수(32.34 vs 32.08).
+- **주장의 핵심은 반증 실험**: 디코더에 좌표 $x$를 *추가* 주입하면 29.70→29.60으로 **하락**. 좌표 제거가 단순화가 아니라 성능 요인. 또 [[4DGS]]에 최대해상도 2배 격자를 더해도 개선 미미함을 보여 병목이 해상도가 아닌 설계임을 논증.
+- **성능**(§E 규칙대로 벤치마크·연도 한정): N3DV 31.31/0.945/0.037·74.5fps·35MB, Technicolor 33.24, HyperNeRF 25.43. 단 **전승 아님** — `cook_spinach`는 [[native4DGS]] 33.54 > 32.96, `sear_steak`는 [[4DGS]] 34.02 > 33.45. 우위는 빠른 모션 장면(flame_salmon 전 구간, Birthday 32.90 vs 28.03)에서 발생. **학습 시간은 [[4DGS]]의 50분 대비 1h52m로 열세**.
+- **명명 충돌 정리(중요)**: 논문의 "4DGaussians"=[[4DGS]] / "4DGS"=[[native4DGS]] / "D3DGS"=[[Deformable3DGS]] / 본 노트 [[E-D3DGS]] — 넷 다 별개. index 동적GS 계보줄에 ⚠️ 경고 블록 신설.
+- **부수 오류 정정**: `OR2-온라인동적GS`가 E-D3DGS를 `[[Deformable3DGS|E-D3DGS]]` 별칭으로 잘못 링크(2곳) → [[E-D3DGS]]로 수정. `4D-Scaffold-GS`의 평문 "E-D3DGS"도 링크화 + 해당 노트의 "변형 기반=느리고 화질↓" 요약이 E-D3DGS 실측과 어긋남을 단서로 명시(같은 저자군 Seoha Kim·Jeongmin Bae·Youngjung Uh 공저 사실 포함).
+- 역링크 보강: [[4DGS]]·[[Deformable3DGS]] 각 노트에 "후속의 반박/대안 설계" 1줄씩 추가(§E 선·후행 상호 링크).
+- index: 계보줄에 변형장 3번째 항목 추가 + 항목 1줄 + _sources_ 등재. 압축: 1570줄 → 노트 약 100줄(≤200·직접인용 0줄·cross-link 타영역 3개[[구면조화함수-SH]]·[[Radiance Field-Volume Rendering]]·[[SfM-COLMAP]]]). 미처리 raw 0.
+- **[2026-08-11 보정]** 학회 확정: **ECCV 2024** (사용자 확인). raw 본문엔 LNCS 서식만 있고 학회명이 없어 ingest 시엔 미표기로 남겼던 항목 — [[E-D3DGS]]·[[2026-08-10-ED3DGS-논문]]·index 3곳 갱신. source-meta에 "raw 근거 아님(사용자 확인)" 구분 명시.
+
+## [2026-08-11] lint | 전체(129노트 / research 48·concepts 19·courses 9·system 2)
+- **정상**: 미처리 raw 0 · frontmatter 누락 0 · ≥200줄 본문 노트 0 · cross-link <3 노트 0 · index 미등재 노트 0.
+- **모순 1건(상)**: **N3DV 평균 PSNR이 노트 간 비교 불가**인데 그렇게 보이지 않음. [[E-D3DGS]] 31.31은 flame_salmon을 **4구간 모두** 포함한 **9시퀀스 평균**(Tab.S2 재계산으로 확인). [[SpacetimeGS]] 32.05·[[4D-Scaffold-GS]] 32.03·[[4DGS]] 31.15는 **6장면**(flame_salmon 1구간) 기준. E-D3DGS를 같은 6장면으로 재계산하면 **32.04** — 즉 셋이 사실상 동률인데 현재 위키만 읽으면 E-D3DGS가 0.7dB 뒤진 것으로 오독된다. §E "범위 다르면 모순 아님 → 범위 명시로 해소" 사안.
+- **운영 리스크 1건(상, 신규 유형)**: `raw/` 47개 중 **27개가 `file`상 비텍스트(data)** 로 판정 → 옵션 없는 `grep`이 **아무 것도 출력하지 않고 종료**(SpacetimeGS·VGGT·NeRF·Scaffold-GS 등 포함). Q0.6 동일성 확인과 /query의 raw 측 grep이 **조용한 false negative**를 낼 수 있음 — 2026-07-27 OmniX 오판과 같은 실패 모드. 대응: raw 대상 grep은 항상 `grep -a`.
+- **고립 노트 4건(중, 전부 구조적)**: [[Hermes-Agent-활용-가이드북]] 0 · [[VGGT-백본-생태계]] 1(MOC) · [[raw-wiki-규칙]] 1(참조는 CLAUDE.md 경유) · [[블록체인]] 2(과목 허브). `sources/` 노트의 백링크 1은 설계상 정상이라 집계 제외.
+- **데이터 갭(중)**: ① **HexPlane 10곳 + K-Planes 7곳** — 격자 기반 시공간 인코딩의 자체 페이지 부재. [[4DGS]]·[[Deformable3DGS]]·[[E-D3DGS]]·[[4D-Scaffold-GS]]가 모두 이걸 축으로 논쟁하는데 정작 앵커가 없음(신규 최상위). ② **HyperNeRF 9곳**(방법이자 벤치마크). ③ SpatialTracker 8곳(앵커 [[장거리-point-tracking]] 있음, 전용 페이지는 여전히 부재). ④ **ARAP 6곳**([[SC-GS]]·[[MoSca]] 등 — 기하 정규화 공통 도구). ⑤ L4GM 6 · CoTracker 6 · Dynamic3DG(Luiten) 5 · MegaSaM 5 · Depth Anything 3.
+- **경미**: log.md:373 삼중괄호 오타(`[[[구면조화함수-SH]]`) — 2026-08-10 엔트리, 링크 1개 미해석. blog `- 리뷰` 링크 3건은 `blog/`에 실파일 존재해 정상(위키 밖 참조).
+- **모호 로그**: 누적 2건(GMD·BeyondEntropy)으로 지난 lint 이후 증가 없음 — 패턴 판단엔 여전히 표본 부족.
+- 진단만, 자동수정 X. 조치는 사용자 승인 후 별도.
+
+## [2026-08-15] lint | 전체(129노트 — 08-11 이후 변동 없음)
+- 08-11 lint 이후 새 raw·wiki 변경 0건. 기존 진단 상태 유지.
+- **잔존**: 모순 1(N3DV PSNR 범위차) · 고립 4(구조적) · 데이터 갭 상위 5(HexPlane·K-Planes·HyperNeRF·SpatialTracker·ARAP) · log:373 삼중괄호 오타 · raw grep -a 운영 리스크.
+- 진단만, 자동수정 X.
+
+## [2026-08-15] fix | lint 권고 3건 조치
+- **① N3DV PSNR 범위 명시**: [[E-D3DGS]] 결과 테이블에 "9시퀀스(flame_salmon 4구간 전체)" 명시 + 6장면 기준 재계산(~32.04) 행 추가. [[SpacetimeGS]]·[[4D-Scaffold-GS]]·[[4DGS]]는 6장면 기준이라 수정 불요.
+- **② HexPlane/K-Planes 개념 페이지**: concepts/[[HexPlane-KPlanes]] 신규 생성(raw 없음, wiki 내 17+9회 언급 기반). index에 등재.
+- **③ log:373 삼중괄호 오타**: `[[[구면조화함수-SH]]` → `[[구면조화함수-SH]]` 수정.
+
+## [2026-08-22] ingest | LRM (단일 이미지 → triplane NeRF, LRM 계보 명명 원형)
+- `raw/LRM.md` 1899줄(25p) 전체 통독 → [[LRM]] 신규 생성 + 출처 메타 [[2026-08-22-LRM-논문]].
+- **구조적 갭 해소**: index의 "Feed-forward GS 복원 (LRM 계보)" 클러스터가 LRM을 계보 뿌리로 명시해 왔으나 정작 LRM 노트가 부재했음. [[GS-LRM]]·[[Long-LRM]]·[[LGM]]·[[BTimer]]가 이름을 따온 실물을 박제.
+- 핵심: ① 스케일링 질문 설정(트랜스포머·거대데이터·단순손실을 3D로 이식) ② triplane $O(N^2)$·3072토큰이 스케일링을 먹히게 한 요인이라는 저자 해석(Point-E 4K·Shap-E 16K 대비) ③ 카메라는 cross-attention이 아닌 **adaLN modulation**으로 분리 주입 ④ ablation 최대 요인은 **카메라 정규화**(PSNR 15.3→19.0).
+- **§E 우선권 표기**: "최초의 대규모 3D 복원 모델"은 `저자 주장` + 단일이미지→3D 범위·2023.11 기준으로 한정. GSO 우위는 **100객체·20참조뷰** 조건 명시.
+- **미확정**: raw에 학회명 없음(ICLR 서식으로 보이나 명시 부재) → 노트·source-meta 양쪽에 미확정 표기. 사용자 확인 시 갱신.
+- index: 계보줄에 명명 원형 추가 + 항목 1줄 + _sources_ 등재. 압축: 1899줄 → 노트 약 95줄(≤200 · 직접인용 0줄 · cross-link 타영역 6개 [[DINO]]·[[Transformer]]·[[ViT]]·[[Radiance Field-Volume Rendering]]·[[위치인코딩-positional-encoding]]·[[HexPlane-KPlanes]]·[[구면조화함수-SH]]).
+
+## [2026-08-22] ingest | Any4D (통합 feed-forward 미터스케일 4D 복원)
+- `raw/Any4D.md` 2144줄(14p) 전체 통독 → [[Any4D]] 신규 + 출처 메타 [[2026-08-22-Any4D-논문]].
+- 핵심: ① **인수분해 출력**(egocentric ray·깊이 / allocentric 포즈·scene flow / 전역 metric scale)이 부분 감독 데이터 혼합을 가능케 한 설계 기여 ② 모션 파라미터화 ablation에서 **allocentric 직접 예측 > 모션 후 3D 점**(St4RTrack식은 경계·배경 붕괴) ③ 정적 점 지배 문제 → 동적 영역 10× 가중 ④ 4뷰 학습이 다중뷰 일반화 조건.
+- **§E 우선권 표기**: "유일한 metric scale 4D"는 `저자 주장` + concurrent 대비·2025.12 기준. 트래킹 우위는 **저자가 재구성한 allocentric 벤치마크**(TAPVid-3D에서 ADT 제외 + Dynamic Replica·LSFOdyssey, 약 170시퀀스) 한정으로 명시. PStudio scene flow τ는 MapAnything·VGGT 조합에 밀린다는 사실도 함께 기록(전 지표 석권 아님).
+- **[[OmniX]]와 territory 중첩** — 둘 다 dense 3D 모션 단일 forward. 파라미터화(궤적장 vs 첫뷰 기준 scene flow)와 벤치마크 구성이 달라 **범위 명시로 해소**(§E), 양쪽 상호 링크.
+- **신규 데이터 갭**: **MapAnything**(Keetha et al., 3DV'26) — 본 논문의 초기화 체크포인트이자 아키텍처 원형인데 vault에 노트 없음. 저자군도 겹침.
+- index: DUSt3R 계보줄 + 항목 1줄 + _sources_ 등재. 압축: 2144줄 → 노트 약 75줄(≤200 · 직접인용 0줄 · cross-link 타영역 4개 [[장거리-point-tracking]]·[[DINO]]·[[Transformer]]·[[ViT]]·[[SfM-COLMAP]]).
+
+## [2026-08-22] ingest | Easi3R (학습 없이 DUSt3R attention 분해로 4D 복원)
+- `raw/Easi3R.md` 2941줄(15p) 전체 통독 → [[Easi3R]] 신규 + 출처 메타 [[2026-08-22-Easi3R-논문]].
+- 핵심: ① **attention 4분해**($A^{ref}_\mu$·$A^{ref}_\sigma$·$A^{src}_\mu$·$A^{src}_\sigma$)로 동적/카메라/텍스처없음을 분리, 역 attention 곱으로 동적만 추출 ② **입력이 아닌 attention을 마스킹**(검은 픽셀은 OOD) ③ **reference 디코더에만 재가중**(source는 정적 기준 필요) ④ 인코더 특징 k-means(k=64)+Otsu로 시간 일관성.
+- **§E 우선권 표기**: DAVIS 분할 우위는 **"이미지만 입력하는 zero-shot" 범위** 한정으로 명시 — 지도학습 2D 분할(SegAnyMo 90.6·FlowSAM 87.1)에는 미달(Tab.10). 포즈·재구성 우위는 저자가 재구성한 **전체 시퀀스 40프레임 설정** 한정.
+- **클러스터 횡단 연결(신규)**: "감독 없이 학습된 attention을 그대로 재활용한다"는 발상이 [[C3G]]·[[C4G]](feature lifting·역할 분담)·[[VGGT-Ω]](register의 모션 인지 표현)와 동형인데 **세 논문이 서로 인용하지 않음**. Easi3R 노트에 상호 링크로 연결.
+- **미확인**: window size ablation에서 3이 5보다 우수한데 제출 설정은 5 — raw에 근거 없음(source-meta에 기록).
+- index: DUSt3R 계보줄 + 항목 1줄 + _sources_ 등재. 압축: 2941줄 → 노트 약 70줄(≤200 · 직접인용 0줄 · cross-link 타영역 3개 [[Transformer]]·[[ViT]]·[[SfM-COLMAP]]·[[장거리-point-tracking]]).
+
+## [2026-08-22] ingest | Geo4D (비디오 생성모델을 4D 기하 복원기로 전용)
+- `raw/Geo4D.md` 2240줄(17p) 전체 통독 → [[Geo4D]] 신규 + 출처 메타 [[2026-08-22-Geo4D-논문]].
+- 핵심: ① 3D 주석 대신 **비디오 확산모델(DynamiCrafter) prior**를 사전학습 소스로 교체 — 합성 5종만 학습하고 실사 zero-shot ② **point/disparity/ray map 3 modality**의 상보성(무한원점·dynamic range·장면 무관)을 학습 감독과 추론 융합 양쪽에서 분리 검증 ③ point map만 VAE 디코더 fine-tune + 불확실도 분기 ④ DUSt3R 쌍 정렬을 **그룹 단위**로 확장.
+- **§E 우선권 표기**: 비디오 깊이 우위는 **MonST3R 프로토콜**(50~110프레임) 한정 명시. 카메라 포즈는 **회전만 우수, 평행이동은 MonST3R에 열세**(Sintel ATE 0.185 vs 0.108)임을 함께 기록 — "포즈 SOTA"로 뭉뚱그리지 않음. "생성모델로 동적 장면 카메라 추정한 최초"는 `저자 주장`+2025.04 기준.
+- **[[Easi3R]]과 짝 관계**: 같은 전제(4D 데이터 부족)에 정반대 답(학습 없음 vs 타 도메인 사전학습 전용). Geo4D가 Easi3R를 인용 — 양쪽 노트 상호 링크.
+- **raw 품질 이슈**: 수식 블록이 LaTeX 소스 파편(`\label{...}`)으로 깨져 추출됨. 식 번호·문맥으로 복원해 정제(source-meta에 기록).
+- **신규 데이터 갭**: GeometryCrafter(전용 point map VAE, 이중 인코더-디코더) — Geo4D가 스스로 병목이라 밝힌 지점을 다룬 동시기 연구인데 vault에 노트 없음.
+- index: DUSt3R 계보줄 + 항목 1줄 + _sources_ 등재. 압축: 2240줄 → 노트 약 70줄(≤200 · 직접인용 0줄 · cross-link 타영역 5개 [[flow-matching-생성prior]]·[[위치인코딩-positional-encoding]]·[[Transformer]]·[[Radiance Field-Volume Rendering]]·[[SfM-COLMAP]]).
+
+## [2026-08-22] ingest | CUT3R (지속 상태 기반 온라인 연속 3D 인지)
+- `raw/CUT3R.md` 2681줄(17p) 전체 통독 → [[CUT3R]] 신규 + 출처 메타 [[2026-08-22-CUT3R-논문]].
+- 핵심: ① DUSt3R 쌍 정식화 + 오프라인 GA를 **지속 상태 토큰(768×768)의 update/readout**으로 대체 ② $X^{self}$·$X^{world}$·$P$ **중복 출력**으로 부분 주석 데이터셋(포즈만/단일뷰만)까지 학습 투입 ③ **raymap 질의**로 미관측 구조 추론(상태는 미갱신, MAE 유비) ④ revisiting 실험으로 상태 누적 효과 직접 검증.
+- **§E 우선권 표기**: 대부분의 우위가 **"온라인 방법 중"** 범위 한정 — 최적화 기반(MonST3R-GA ATE 0.111)과는 격차 존재를 저자가 명시. Sintel 단일프레임 깊이는 DUSt3R보다 열세(0.428 vs 0.424)임도 기록. "metric 스케일 미관측 구조 추론 최초"는 `저자 주장`+2025.01 기준.
+- **계보 발견**: CUT3R의 Head_world modulation이 **[[LRM]]의 카메라 adaLN 차용**(부록 B 명시). LRM 노트에 역링크 추가 — triplane LRM의 설계가 pointmap 계열로 건너온 경로가 확인됨.
+- index: DUSt3R 계보줄 + 항목 1줄 + _sources_ 등재. 압축: 2681줄 → 노트 약 75줄(≤200 · 직접인용 0줄 · cross-link 타영역 4개 [[Transformer]]·[[ViT]]·[[위치인코딩-positional-encoding]]·[[SfM-COLMAP]]·[[DINO]]).
+
+## [2026-08-22] ingest | StreamVGGT (인과 어텐션 + KV 캐시로 VGGT 스트리밍화)
+- `raw/StreamVGGT.md` 2248줄(18p) 전체 통독 → [[StreamVGGT]] 신규 + 출처 메타 [[2026-08-22-StreamVGGT-논문]].
+- 핵심: ① 디코더 정보통합 **3분류**(pairwise/memory-augmented/global) 프레임에 **temporal causal**을 네 번째로 추가 ② 메모리 모듈을 설계하지 않고 **과거 K·V 캐시 자체를 암묵 메모리로** — CUT3R의 명시적 상태와 정면 대비 ③ 캐시가 **근사 아닌 등가**(4.7s→0.07s, 정확도 동일) ④ **VGGT 교사 지식 증류**가 causal 학습의 가능 조건(Acc 0.202→0.129).
+- **§E 우선권 표기**: 우위는 **스트리밍 방법 중** 한정. 열세 항목도 병기 — 7-Scenes Acc는 CUT3R에 근소 열세, **KITTI 비디오 깊이는 뚜렷한 약점**(0.173 vs 0.118), Sintel 포즈도 근소 열세. 교사 VGGT 대비 "약간의 손실"은 저자 명시.
+- **CUT3R와 trade-off 명시**: StreamVGGT 비용은 프레임 수에 비례 상승(63→216ms), CUT3R는 고정 상태라 평평(~102ms) → **긴 시퀀스에서 유불리 역전**. 양쪽 노트에 상호 기록(§E 범위 명시로 해소).
+- **미확정**: 학회 — raw에 "Preprint. Under review"만 표기(v2가 2026.03).
+- **데이터 갭 추가**: Spann3R · Point3R · STream3R · Fast3R — 스트리밍 클러스터의 주요 비교군인데 vault 노트 없음.
+- index: DUSt3R 계보줄 + 항목 1줄 + _sources_ 등재. 압축: 2248줄 → 노트 약 65줄(≤200 · 직접인용 0줄 · cross-link 타영역 4개 [[Transformer]]·[[ViT]]·[[DINO]]·[[SfM-COLMAP]]·[[Radiance Field-Volume Rendering]]).
+
+## [2026-08-22] ingest | InfiniteVGGT (rolling memory — 유계 KV 캐시로 무한 스트림)
+- `raw/InfiniteVGGT.md` 1763줄(10p) 전체 통독 → [[InfiniteVGGT]] 신규 + 출처 메타 [[2026-08-22-InfiniteVGGT-논문]].
+- 핵심: ① **역설의 정식화** — FlashAttention은 attention 행렬을 만들지 않아 빠른데, 전통 pruning은 그 행렬을 봐야 한다 ② **key 코사인 유사도**를 query 무관 중요도 대리지표로(커널 호환 + attention 기반보다 정확도·속도·메모리 전부 우세) ③ **첫 프레임 anchor 불가침**(VGGT의 정준 좌표계) ④ 얕은 층 다양성이 높다는 관찰 기반 층별 softmax 예산 ⑤ **Long3D**(약 2,000~10,000프레임 연속 5시퀀스, LiDAR GT) 신설.
+- **§E 우선권 표기**: 우위는 **장기 시퀀스(300프레임+)** 한정 — 저자가 짧은 시퀀스(50~100)에선 baseline과 차이 미미하다고 §6에서 직접 명시. **Long3D의 Comp. 평균은 baseline에 열세**임도 저자 인정, 노트에 기록. "10,000프레임 연속 평가를 가능케 한 최초 벤치마크"는 `저자 주장`+2026.01 기준.
+- **[[StreamVGGT]]와 문제-해답 쌍**: StreamVGGT가 한계로 밝힌 캐시 누적을 본 논문이 학습 없이 해소. 대책의 단위가 다름(프레임 vs 토큰) — 양쪽 상호 링크.
+- **raw 품질 이슈**: 결과 표 행·열이 뒤섞여 추출됨. 문맥 대조로 복원했고 **카메라 포즈 표는 복원 불가라 노트에서 제외**(source-meta 기록). 또한 기여 항목의 "unbounded memory architecture"는 저자 오타로 판단(논지는 bounded).
+- **데이터 갭 추가**: **TTT3R**(Chen et al. 2025, CUT3R + test-time training) — 장기 실험의 주 비교군인데 노트 없음. ⚠️ 저자군이 [[Easi3R]]과 동일. 그 외 Point3R·Stream3R·WinT3R·VGGT-Long·FastVGGT·Fast3R·Spann3R.
+- index: DUSt3R 계보줄 + 항목 1줄 + _sources_ 등재. 압축: 1763줄 → 노트 약 65줄(≤200 · 직접인용 1줄 · cross-link 타영역 4개 [[Transformer]]·[[DINO]]·[[정보이론-분포거리]]·[[SfM-COLMAP]]).
+
+## [2026-08-22] ingest | IGGT (기하 + 인스턴스 의미 통합 표현)
+- `raw/IGGT.md` 1648줄(18p) 전체 통독 → [[IGGT]] 신규 + 출처 메타 [[2026-08-22-IGGT-논문]].
+- 핵심: ① **접점을 언어 → 인스턴스로 이동** — VLM 정렬의 3결함(고주파 기하 뭉갬·성능 상한·동일 범주 개체 구분 불가)을 우회 ② **Cross-Modal Fusion Block**(인스턴스=Q, 기하=K·V, window cross-attention)이 없으면 instance head 수렴 실패 ③ 3D 일관 pull/push 대조 손실로 2D 입력만으로 3D 일관 클러스터링 ④ **InsScene-15K** 구축(투영 GT의 ID 정확성 + SAM2의 모양 정확성을 정합·병합).
+- **§E 우선권 표기**: 평가는 **ScanNet·ScanNet++ 각 10장면·8~10장** 소규모 프로토콜 + 저자 수동 추적 GT임을 명시. **복원 정확도 이득은 미미**(ScanNet Abs Rel 1.90으로 VGGT 1.84에 근소 열세)이므로 "의미-기하 상호 강화"는 저자 해석으로만 기록. "복원·이해·추적을 동시에 하는 유일한 방법"은 `저자 주장`+Tab.1 비교군 범위·2025.10 기준.
+- **VGGT 생태계 MOC 갱신**: [[VGGT-백본-생태계]]에 ②스트리밍(StreamVGGT·InfiniteVGGT·Any4D) 항목 추가 + **④ 의미·장면 이해** 분기 신설(IGGT).
+- **미확정**: 학회 — raw에 "Under review as a conference paper"만 표기.
+- index: DUSt3R 계보줄 + 항목 1줄 + _sources_ 등재. 압축: 1648줄 → 노트 약 60줄(≤200 · 직접인용 0줄 · cross-link 타영역 5개 [[정보이론-분포거리]]·[[DINO]]·[[Transformer]]·[[ViT]]·[[SfM-COLMAP]]·[[3D-Gaussian-Splatting]]).
+
+## [2026-08-22] ingest | DGGT (unposed 주행 영상 → feed-forward 4D 재구성)
+- `raw/DGGT.md` 1976줄(15p) 전체 통독 → [[DGGT]] 신규 + 출처 메타 [[2026-08-22-DGGT-논문]].
+- 핵심: ① **포즈를 입력이 아니라 출력으로** 재정식화 → 임의 뷰 수 + 데이터셋 과적합 회피 ② **lifespan**($e^{-(t'-t)^2/2\sigma}$)이 ablation 최대 요인이나 용도는 **정적 영역의 외형 변화** ③ $F_{attn}$은 의미 위주라 **원본 DINO 특징 융합** 필요(비교군 VGGT++ 부진의 원인으로 지목) ④ 정적은 전 프레임 누적·동적은 현재만 ⑤ 모션을 속도가 아닌 **전체 3D 궤적**으로.
+- **§E 우선권 표기**: Waymo 우위는 **STORM 프로토콜**(3뷰·프레임 0/5/10/15 입력→0~19 예측·202장면) 한정, 일부 baseline은 STORM 재현치 인용임을 명시. 속도는 GS-LRM 0.02s·LGM 0.06s가 앞서므로 "정확도·속도 동시 1위"가 아니라 **동적+pose-free 조건 최고**로 한정. 확산 정련의 수치 이득이 미미함(27.32→27.41)도 저자 인정과 함께 기록.
+- **VGGT Gaussianize 계열에 대한 실증적 경고**로 읽히는 지점 기록: attention 특징만으론 RGB 디테일 부족 → [[MoVieS]]·[[C3G]]·[[NeoVerse]] 계열과 대조 링크.
+- **데이터 갭 추가**: **STORM**(ICLR'25) — 본 논문의 주 대조군이자 feed-forward 동적 주행의 선행작인데 노트 없음. 그 외 DepthSplat·Flash3D·EmerNeRF·PVG.
+- **미인용 관계 발견**: DGGT의 lifespan · [[4DGT]]의 life-span · [[4D-Scaffold-GS]]의 일반화 가우시안 시간 불투명도가 **같은 함수족의 변형**인데 서로 인용하지 않음(source-meta에 후속 질문으로 기록).
+- index: feed-forward GS 계보줄 + 항목 1줄 + _sources_ 등재. 압축: 1976줄 → 노트 약 60줄(≤200 · 직접인용 0줄 · cross-link 타영역 5개 [[3D-Gaussian-Splatting]]·[[flow-matching-생성prior]]·[[Transformer]]·[[ViT]]·[[장거리-point-tracking]]·[[SfM-COLMAP]]).
+
+## [2026-08-22] ingest | OmniVGGT (임의 개수 보조 기하 모달리티를 받는 공간 파운데이션 모델)
+- `raw/OmniVGGT.md` 3453줄(20p) 전체 통독 → [[OmniVGGT]] 신규 + 출처 메타 [[2026-08-22-OmniVGGT-논문]].
+- 핵심: ① **GeoAdapter의 비대칭 주입** — 카메라는 전역 속성이라 zero-conv로 점진 주입해야 표현 공간이 안 깨지고, 깊이는 zero-conv를 붙이면 **모델이 노이즈로 해석**해 오히려 손해(Tab.7) ② **확률적 멀티모달 융합**이 정규화로 작동해 **RGB-only에서도 VGGT 상회** ③ 깊이 주입이 **포즈까지 개선**(AUC +6.33) — 단 카메라 주입은 깊이를 거의 못 올리는 역방향 비대칭 존재 ④ 추가 26.8M·~0.2s(Pow3R >7s 대비 30×).
+- **§E 우선권 표기**: "임의 개수 보조 입력을 받는 최초"는 `저자 주장`(Pow3R의 쌍·최대 2개 대비, 2025.11 기준). 열세 항목 병기 — **7-Scenes RGB-only는 VGGT에 열세**(0.104 vs 0.087, 보조 투입 시 역전), **다중뷰 깊이는 VGGT와 동률**이고 (K+RT)만으로는 개선 0, **VLA zero-shot rgb-d는 baseline과 사실상 동률**(3.96 vs 3.97).
+- **VGGT 생태계 MOC 갱신**: [[VGGT-백본-생태계]]에 **④ 입력 모달리티 확장** 분기 신설(OmniVGGT), 기존 의미 분기는 ⑤로 이동. 이로써 VGGT 후속의 확장 축이 **모델 크기([[VGGT-Ω]]) · 입력 모달리티(OmniVGGT) · 시퀀스 길이([[StreamVGGT]]·[[InfiniteVGGT]]) · 출력 의미([[IGGT]])** 넷으로 정리됨.
+- **데이터 갭 추가**: **Pow3R** — 유일한 선행 멀티모달 연구이자 주 비교군인데 노트 없음. 그 외 Fast3R·Spann3R·SLAM3R·FLARE·MV-DUSt3R.
+- **주의 기록**: 공동1저자 Hao Li(NTU)는 [[IGGT]] 1저자 Hao Li(NWPU)와 동명이인. 단 Ziwei Liu·Yushi Lan이 양쪽 공저(source-meta에 기록).
+- index: DUSt3R 계보줄 + 항목 1줄 + _sources_ 등재. 압축: 3453줄 → 노트 약 65줄(≤200 · 직접인용 0줄 · cross-link 타영역 4개 [[Transformer]]·[[ViT]]·[[DINO]]·[[위치인코딩-positional-encoding]]·[[SfM-COLMAP]]).
+
+## [2026-08-22] ingest 배치 완료 | 미처리 raw 10건 일괄 소진
+- 대상: LRM · Any4D · Easi3R · Geo4D · CUT3R · StreamVGGT · InfiniteVGGT · IGGT · DGGT · OmniVGGT (합계 **21,058줄 / 155p** 전체 통독).
+- 결과: **research 노트 10개 + source-meta 10개 신규**, index 10항목·계보줄 갱신, [[VGGT-백본-생태계]] MOC에 분기 2개 신설. **미처리 raw 0**.
+- 판정: 10건 **전부 [통과]**. 반려·참조·모호 0건.
+- **구조적 갭 해소**: index가 "LRM 계보"라 부르면서도 정작 없던 [[LRM]] 노트 신설. [[CUT3R]]이 LRM의 카메라 adaLN을 차용한 사실(부록 B 명시)이 확인돼 계보가 실제로 이어짐.
+- **신규 클러스터 축**: VGGT 후속이 **모델 크기 / 입력 모달리티 / 시퀀스 길이 / 출력 의미** 네 방향으로 갈린다는 구조가 드러남.
+- **횡단 관찰(미인용 관계)**: ① "감독 없이 학습된 attention을 재활용" — [[Easi3R]]·[[C3G]]·[[C4G]]·[[VGGT-Ω]]가 서로 인용 없이 같은 현상을 다룸 ② 시간 감쇠 불투명도 — [[DGGT]] lifespan·[[4DGT]] life-span·[[4D-Scaffold-GS]] 일반화 가우시안이 같은 함수족 ③ "한정 용량을 어디에 줄 것인가" — 배분([[C3G]]·[[ATSplat]]·[[4D-Scaffold-GS]]) vs 회수([[InfiniteVGGT]]).
+- **신규 데이터 갭(노트 부재, 다수 노트가 비교군으로 인용)**: MapAnything · STORM · Pow3R · TTT3R · Spann3R · Point3R · Stream3R · Fast3R · WinT3R · VGGT-Long · FastVGGT · GeometryCrafter · DAS3R.
+- **raw 품질 이슈 2건**: `Geo4D.md` 수식 LaTeX 파편화 · `InfiniteVGGT.md` 표 행·열 혼재(카메라 포즈 표 복원 불가로 노트 제외).
+
+## [2026-09-07] ingest | LatentRFM (VGGT 잠재공간 위의 리만 flow matching 3D 생성)
+- `raw/LatentRFM.md` 2484줄(25p) 전체 통독 → [[LatentRFM]] 신규 + 출처 메타 [[2026-09-07-LatentRFM-논문]]. **미처리 raw 0건**(2026-08-22 배치 이후 유입된 유일한 신규 raw).
+- 핵심: ① **LayerNorm이 다양체를 만든다** — VGGT DPT 헤드 앞 층별 LayerNorm = 평균 제거(zero-mean 초평면 투영) + 노름 $\sqrt C$ 고정 = 초구 투영. 잠재는 네 zero-mean 초구의 **곱다양체**이고 이는 가설이 아니라 아키텍처가 강제한 명시적 구조 ② 그래서 유클리드 flow matching은 초구 **내부 저밀도 영역**을 관통해 mode collapse(ablation: LPIPS +44%·RGB FID +29%) ③ 조건부 **리만 FM**으로 해결 — unposed 컨텍스트 임의 개수·순서 무관, 목표 포즈 1개, 인코더·DPT **동결**, RGB 헤드만 별도 학습 ④ **하류 표현에 커밋하지 않음**(가우시안·메시·비디오 VAE 잠재로 내리지 않음) ⑤ 리만화하면 x-예측/v-예측 격차가 0.045→0.003으로 사라짐 — "기하가 파라미터화를 지배".
+- **§E 우선권 표기**: 저자가 "최초"를 주장하지 않고 *"실행 가능한 패러다임 확립"* 이라 표현 → 우선권 충돌 없음. 다만 **비교군이 DepthSplat·Gen3R 둘뿐**이고 평가가 ScanNet++·RE10K 각 50장면·ETH3D 13장면 한정임을 명시. **열세 병기**: RE10K two-sided RGB는 DepthSplat에 크게 뒤짐(PSNR 17.53 vs 24.61) — 중첩이 높은 전방 이동 구간에선 명시적 GS가 강하다는 점을 노트·source-meta 양쪽에 기록. 가장 강한 수치는 OOD(ETH3D Chamfer 46.37 vs Gen3R 177.7).
+- **VGGT 생태계 MOC 갱신**: [[VGGT-백본-생태계]]에 **⑥ 잠재공간 생성** 분기 신설. 이로써 VGGT 후속의 확장 축이 **모델 크기([[VGGT-Ω]]) · 입력 모달리티([[OmniVGGT]]) · 시퀀스 길이([[StreamVGGT]]·[[InfiniteVGGT]]) · 출력 의미([[IGGT]]) · 출력 표현(③ Gaussianize) · 잠재공간 자체(⑥)** 여섯으로 정리됨.
+- **개념 노트 확장**: [[flow-matching-생성prior]]에 **§리만 확장(RFM)** 절 신설(측지선 보간·리만 Euler·평행이동 구현·예측 타깃 무차별화). 원래 단백질·분자·포즈 생성 도구이던 RFM이 3D Vision에 들어온 첫 경로로 기록. [[VGGT]] 노트에도 "잠재공간의 성질" 역링크 1줄.
+- **데이터 갭 추가**: **Gen3R**(arXiv 2601.04090, 가장 가까운 동시기작·VGGT 토큰을 유클리드로 취급) · **DepthSplat**(주 비교군) · **VGGT-World**(VGGT 토큰 world model — 같은 공간에서 속도예측 FM 불안정을 **독립 보고**) · **GLD**(Depth Anything 3·VGGT 특징 → 다중뷰 확산 잠재) · **RAE**(Representation Autoencoders) · latentSplat · ReconFusion · CAT3D.
+- **횡단 관찰**: "동결 파운데이션 특징을 어떻게 건드리나"의 네 번째 답 — [[OmniVGGT]] zero-conv 점진 주입 · [[C3G]] value projection만 학습 · [[DGGT]] 원본 DINO 특징 융합 · 본 논문 **특징 공간의 기하를 존중한 생성**. 또한 초구 구조는 post-LayerNorm 트랜스포머 특징 일반의 성질이라 [[VGGT-Ω]]·[[StreamVGGT]] 잠재에도 성립하는지가 열린 질문(source-meta 기록).
+- **평가 프로토콜 자체를 기여로 기록**: 방법별 FOV·해상도를 **어느 방법도 업샘플되지 않는** 공통 격자로 통일 + GT 기하로만 정의돼 방법 간 동일한 VISIBLE/GENERATED 마스크 + **생성영역 한정 FID**. 다른 NVS 노트 비교 시 재사용 가능한 기준.
+- **raw 품질 이슈**: 수식이 LaTeX 소스 파편(`\ label {eq:...}` 공백 삽입)으로 추출돼 본문과 뒤섞임 — 식 번호·문맥으로 복원, 신뢰도 높은 식만 노트에 실음. 부록 A.9~A.15 **최적 커플링 RFM**은 채택 근거가 본문에 없어 노트에서 제외(source-meta에 후속 질문으로 기록).
+- index: DUSt3R 계보줄에 "잠재공간 생성" 추가 + 항목 1줄 + _sources_ 등재. 압축: 2484줄 → 노트 56줄(≤200 · 직접인용 1줄 · cross-link 타영역 5개 [[flow-matching-생성prior]]·[[Drifting-Model-원스텝생성]]·[[Transformer]]·[[ViT]]·[[위치인코딩-positional-encoding]]).
+
+## [2026-09-07] lint | 전체(152노트 — research 59·sources 59·concepts 20·courses 10·system 2·index/log 2)
+- **정상**: 미처리 raw **0** · frontmatter 누락 **0** · ≥200줄 본문 노트 **0** · 본문 노트 cross-link <3 **0** · 신규 모순 **0**(2026-08-15 N3DV 건 조치 후 재발 없음).
+- **index 미등재 1건(상)**: [[Script]] (`wiki/courses/블록체인/Script.md`, created 2026-06-13) — 3개월간 index 카탈로그에서 누락. 2026-08-11 lint가 "index 미등재 0"으로 보고했으므로 **당시 점검이 courses 하위 디렉터리를 놓쳤을 가능성**. 점검 스크립트가 `wiki/**/*.md` 전체를 도는지 재확인 필요.
+- **갭 해소 미완 1건(상)**: 2026-08-15에 만든 [[HexPlane-KPlanes]]를 **정작 필요로 하던 노트 8개가 평문 "HexPlane"으로만 언급**하고 링크하지 않음([[4DGS]]·[[Deformable3DGS]]·[[E-D3DGS]]·[[native4DGS]]·[[SC-GS]]·[[Ex4DGS]]·[[3D-4DGS]]·[[LRM]]). 현재 이 개념 노트의 실질 백링크는 index + [[LRM]] 2개뿐 — **앵커를 만들었으나 연결하지 않아 고립 노트가 됨**. 개념 노트 신설 시 "역링크 심기"를 같은 작업 단위로 묶어야 한다는 교훈.
+- **§E 우선권 표기 위반 2건(중)**: ① [[C4G]] "최초의 feed-forward feature-lifting" — `저자 주장` 표기·기준연월 없음 ② [[CroCo]] "MIM을 3D vision용으로 재설계한 최초 시도" — 동일. 경미: [[Hamba]] "attention 기반 SOTA"(=[[HaMeR]] 지칭)가 벤치마크·연도 없이 단독 사용.
+- **고립 노트 2건(중)**: [[Hermes-Agent-활용-가이드북]] 1(index만) · [[HexPlane-KPlanes]] 2(위 항목). 지난 lint의 [[VGGT-백본-생태계]]·[[raw-wiki-규칙]]·[[블록체인]]은 이후 유입된 링크로 해소. `sources/` 노트 백링크 1은 설계상 정상이라 집계 제외.
+- **데이터 갭(중, wiki 내 언급 노트 수 기준)**: SpatialTracker 10 · HyperNeRF 9 · MegaSaM 7 · CoTracker 7 · L4GM 6 · ARAP 6 · Spann3R 5 · Dynamic3DG(Luiten) 5. **신규 유입(LatentRFM ingest발)**: DepthSplat 4 · Gen3R 3 · VGGT-World 3 · latentSplat 2 · ReconFusion 1 · CAT3D 1. 상위 4건은 3회 연속 lint에서 미해소.
+- **영역 불균형(중, 신규 관찰)**: created 분포가 2026-06 87 · 07 30 · 08 32 · **09 2**. courses는 **2026-06-13 이후 신규 0**(10노트 고정), 도메인 확장으로 편입한 LLM/RL도 [[BeyondEntropy-ICT]] 1건에서 정체. 사실상 research(3D Vision) 단일 영역 vault로 수렴 중 — CLAUDE.md §1이 선언한 "학업·연구 통합"과 실태의 괴리.
+- **압축 룰 경계**: `log.md` 501줄. 노트 상한(≤200줄) 대상은 아니나 grep 파싱 비용이 늘어 연도·분기 분할을 검토할 시점.
+- **모호 로그**: 누적 2건(GMD·BeyondEntropy)으로 증가 없음. 최근 26건 ingest가 전부 [통과] — 진입 트리의 [모호]/[반려] 분기가 실질적으로 미사용 상태.
+- **운영 리스크(기존 유지)**: `raw/` 다수가 `file`상 비텍스트로 판정돼 옵션 없는 grep이 조용한 false negative를 낼 수 있음 → raw 대상 grep은 항상 `grep -a`.
+- 진단만, 자동수정 X. 조치는 사용자 승인 후 별도.
+
+## [2026-09-07] fix | lint 권고 조치 (상·중 5건)
+- **① [[HexPlane-KPlanes]] 역링크 심기(상)**: 평문 "HexPlane/K-Planes"만 쓰던 7개 노트에 별칭 링크 삽입 — [[4DGS]](선행/대조) · [[Deformable3DGS]](§왜 grid/plane을 안 쓰나) · [[E-D3DGS]](변형장 3파 대조) · [[native4DGS]](① 암시적 6D plenoptic) · [[Ex4DGS]](기반) · [[3D-4DGS]](기반) · [[SC-GS]](계보). 백링크 **2 → 9**로 고립 해소. 원문 서술은 건드리지 않고 링크만 부착(별칭 사용).
+- **② [[Script]] index 등재(상)**: courses/블록체인 항목에 1줄 추가(스택 기반·비튜링완전, scriptPubKey/scriptSig, P2PKH·P2SH·멀티시그). **index 미등재 0** 회복. 재발 방지: 점검 스크립트는 `os.walk('wiki')`로 **하위 디렉터리까지** 도는 형태여야 한다(과거 lint가 courses 하위를 놓친 것으로 추정).
+- **③ §E 우선권 표기(중)**: [[C4G]] "최초의 feed-forward feature-lifting" → `저자 주장` + 범위(per-scene 최적화 없이 임의 2D VFM feature를 4D field로) + **2026.05 기준** 한정 / [[CroCo]] "MIM 3D vision 재설계 최초 시도" → `저자 주장` + 범위(cross-view completion 사전학습) + **2022.10 기준** 한정.
+- **④ SOTA 단독 사용(경미)**: [[Hamba]]의 "[[HaMeR]](attention 기반 SOTA)" → 벤치마크·연도 명시로 교체(FreiHAND PA-MPVPE 5.7 · HO3Dv2/v3 리더보드 2024 기준, Hamba가 5.5/7.5/6.9로 갱신) — §E "SOTA 단독 사용 금지" 준수.
+- **미조치(사용자 판단 필요)**: ⓐ **영역 불균형** — courses 2026-06-13 이후 신규 0, LLM/RL 1건 정체. vault 정체성(CLAUDE.md §1) 조정 여부는 사용자 결정 사항이라 손대지 않음 ⓑ **데이터 갭** — SpatialTracker·HyperNeRF·MegaSaM·CoTracker 등은 raw 수집이 선행돼야 하며 `raw/` 밖 자료를 끌어오는 건 §A Q0 위반 ⓒ **log.md 분할** — 현재 `## [날짜] 종류` grep 파싱에 의존하는 커맨드가 있어 분할은 파싱 규약 변경을 동반, 별도 결정 사항으로 보류.
+- 검증: index 미등재 0 · 깨진 위키링크 0(log 내 과거 오타 인용 문자열 제외) · frontmatter 누락 0 · ≥200줄 본문 노트 0.

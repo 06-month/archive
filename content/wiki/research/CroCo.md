@@ -14,7 +14,7 @@ tags: [research, self-supervised, pretraining, cross-view-completion, 3D-vision,
 
 ## 문제의식
 - MAE 등 **단일뷰 MIM**(masked image modeling)은 가려진 영역을 보이는 부분만으로 추론 → 고수준 semantic prior에 의존, ImageNet 학습 시 분류·검출엔 좋으나 **깊이·플로우 등 3D 기하 task엔 부적합**.
-- CroCo: 첫 이미지를 마스킹하되 **같은 장면의 두 번째(reference) 뷰**를 함께 줌 → 모호성 대부분이 **장면 기하 + 두 뷰의 공간 관계** 추론으로 해소(Fig. 1). MIM을 3D vision용으로 재설계한 최초 시도.
+- CroCo: 첫 이미지를 마스킹하되 **같은 장면의 두 번째(reference) 뷰**를 함께 줌 → 모호성 대부분이 **장면 기하 + 두 뷰의 공간 관계** 추론으로 해소(Fig. 1). `저자 주장` MIM을 3D vision용으로 재설계한 **최초 시도**(cross-view completion 사전학습 범위, 2022.10 기준).
 
 ## 방법
 - 두 이미지를 patch로 분할, 첫 이미지의 **90%(높은 비율)** 마스킹. **Siamese [[ViT]] 인코더**(공유 가중치)로 보이는 패치 $\tilde p_1$ 과 reference $p_2$ 를 각각 인코딩.

@@ -38,7 +38,7 @@ supervision 없이 두 self-attention 층이 상보적:
 → 각 query가 자기 가우시안 디코딩에 필요한 feature만 선별. compact 예산으로 임의 시각을 복원하려는 암묵적 최적화 압력의 결과로 해석.
 
 ## Any-feature 4D Lifting (§3.4)
-위 창발 속성을 재활용해 **임의 2D VFM feature를 feed-forward로 4D field에 lifting** — 최초의 feed-forward feature-lifting. 기존은 per-scene 최적화(궤적 backward warping) 필요.
+위 창발 속성을 재활용해 **임의 2D VFM feature를 feed-forward로 4D field에 lifting** — `저자 주장` **최초의 feed-forward 4D feature-lifting**(per-scene 최적화 없이 임의 2D VFM feature를 4D field로 올리는 범위, 2026.05 기준). 기존은 per-scene 최적화(궤적 backward warping) 필요.
 - **View-invariant feature decoder $D_F$**: $D_G$와 동일 구조·동일 query, 임의 인코더 $E'$([[DINO|DINOv3]]·[[VGGT]]) feature 입력. $D_G$의 **query·key를 재사용하고 value projection만 학습**(5K step) → 가우시안과 feature가 같은 토큰·같은 attention에서 나오므로 **가우시안에 feature를 직접 부착 = 4D feature field**.
 
 ## 결과

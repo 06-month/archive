@@ -33,7 +33,7 @@ tags: [research, 3DGS, dynamic, online-reconstruction, streaming, temporal-consi
 
 ### 손실 (Eq. 3·4)
 - 첫 프레임: $L_{total}=(1-\lambda)L_1+\lambda L_{\text{D-SSIM}}+\lambda_{opa}L_{opa}+\lambda_{res}L_{res}$
-- **$L_{opa}=\sum_i\|\sigma^i_t\|_1$** (opacity L1): 3DGS의 opacity reset이 residual 최적화를 방해 → reset 대신 L1 정규화 (cf. [[Deformable3DGS|E-D3DGS]]·MCMC).
+- **$L_{opa}=\sum_i\|\sigma^i_t\|_1$** (opacity L1): 3DGS의 opacity reset이 residual 최적화를 방해 → reset 대신 L1 정규화 (cf. [[E-D3DGS]]·MCMC).
 - **$L_{res}=\|\hat{M}^v_t\|_1$**: residual이 시점 의존 색을 흡수하는 과적합 방지.
 - residual map은 densification 시작 전까지 0으로 동결(초기 지배 방지). 이후 프레임엔 $L_{opa}$ 제외(baseline 공정 비교).
 
@@ -54,7 +54,7 @@ tags: [research, 3DGS, dynamic, online-reconstruction, streaming, temporal-consi
 
 ## 위키 연결
 - 표현 기반: [[3D-Gaussian-Splatting]] · 계보 뿌리 [[NeRF]] / [[Radiance Field-Volume Rendering]]
-- 비교 대상 offline 동적 GS: [[SpacetimeGS|STG]]·[[4DGS]]·[[Deformable3DGS|E-D3DGS]]·[[Ex4DGS]]·[[3D-4DGS]]
+- 비교 대상 offline 동적 GS: [[SpacetimeGS|STG]]·[[4DGS]]·[[E-D3DGS]]·[[Ex4DGS]]·[[3D-4DGS]]
 - 스트리밍 4D 재구성 이웃(feed-forward 계열): [[StreamSplat]]
 - 개념: [[구면조화함수-SH]](SH degree ablation 핵심) · [[SfM-COLMAP]](첫 프레임 가우시안 초기화)
 - 모션 정규화 plug-in 성격 유사: [[Relaxed-Rigidity-동적GS]]
