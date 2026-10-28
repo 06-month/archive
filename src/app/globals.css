@@ -1887,11 +1887,7 @@ footer {
 .project-body p {
   font-size: 13px;
   color: var(--text-secondary);
-  display: -webkit-box;
   line-height: 1.7;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 .project-tech {

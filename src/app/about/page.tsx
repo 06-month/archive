@@ -33,12 +33,12 @@ export default function About() {
           <p className="profile-lead">
             Computer Engineering undergraduate at Hanbat National University,
             <br />
-            studying feed-forward 3D/4D scene reconstruction and dynamic Gaussian representations.
+            researching feed-forward 3D/4D scene reconstruction at Visual Intelligence Lab (VILAB), Yonsei University.
           </p>
           <div className="profile-meta-list">
             <div>
               <span>Current Focus</span>
-              <strong>Feed-forward 3D/4D reconstruction · dynamic Gaussians</strong>
+              <strong>Online feed-forward 4D reconstruction · persistent Gaussians</strong>
             </div>
             <div>
               <span>Research Interests</span>
@@ -90,7 +90,7 @@ export default function About() {
         </div>
         <div className="hero-meta mt-8">
           <span style={{ fontSize: "11px", fontWeight: 600, color: "var(--text-secondary)" }}>
-            Hanbat National University / Computer Engineering · Studying Feed-Forward 3D/4D Reconstruction &amp; Dynamic Gaussians
+            Hanbat National University / Computer Engineering · Undergraduate Researcher at VILAB, Yonsei University
           </span>
         </div>
       </section>
@@ -110,7 +110,7 @@ export default function About() {
               <p>
                 3D/4D Scene Representation
                 <br />
-                / AI Research Student
+                / VILAB, Yonsei University
               </p>
             </div>
           </div>
@@ -132,8 +132,17 @@ export default function About() {
         
         <div className="timeline">
           <div className="timeline-item">
+            <div className="timeline-date">Sep. 2026 - Present</div>
+            <h4 className="timeline-title">Undergraduate Researcher</h4>
+            <div className="timeline-subtitle">Visual Intelligence Lab (VILAB), Yonsei University</div>
+            <p className="timeline-desc">
+              Advised by Prof. Youngjung Uh. Undergraduate research on feed-forward 3D/4D scene reconstruction.
+            </p>
+          </div>
+
+          <div className="timeline-item">
             <div className="timeline-date">Mar. 2026 - Jun. 2026</div>
-            <h4 className="timeline-title">Undergraduate Researcher / Intern</h4>
+            <h4 className="timeline-title">Undergraduate Researcher</h4>
             <div className="timeline-subtitle">UNIST Vision &amp; Learning Lab (UVLL)</div>
             <p className="timeline-desc">
               Advised by Prof. Seungryul Baek at Ulsan National Institute of Science and Technology. Undergraduate research on 3D hand pose estimation and 3D hand reconstruction.
@@ -154,7 +163,7 @@ export default function About() {
             <h4 className="timeline-title">B.S. in Computer Engineering</h4>
             <div className="timeline-subtitle">Hanbat National University</div>
             <p className="timeline-desc">
-              Current GPA: <strong>3.85 / 4.5</strong> with Major GPA: <strong>3.82 / 4.5</strong>. Relevant coursework includes Artificial Intelligence, Computer Vision, Reinforcement Learning, and Metaverse and Digital Space Theory.
+              Current GPA: <strong>3.85 / 4.5</strong> with Major GPA: <strong>3.82 / 4.5</strong>. Relevant coursework includes Artificial Intelligence (A+), Computer Vision (A+), Reinforcement Learning (A+), and Metaverse and Digital Space Theory (A+).
             </p>
           </div>
           
@@ -202,12 +211,32 @@ export default function About() {
         <div className="project-card project-card-featured flex flex-col justify-between">
           <div>
             <div className="project-meta flex justify-between items-center mb-4">
+              <span className="tag-custom">Research</span>
+              <span className="project-date mono">2026.09 - Present</span>
+            </div>
+            <div className="project-body">
+              <h3>Online Dynamic Scene Reconstruction via Persistent 4D Gaussian Correction</h3>
+              <p>Investigating online feed-forward dynamic 4D Gaussian reconstruction from monocular RGB video by refining persistent query and Gaussian representations with sequential observations.</p>
+            </div>
+          </div>
+          <div className="project-footer">
+            <div className="project-tech flex flex-wrap gap-1.5">
+              <span className="tech-badge">Feed-Forward Reconstruction</span>
+              <span className="tech-badge">Dynamic Gaussians</span>
+              <span className="tech-badge">Monocular Video</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="project-card project-card-featured flex flex-col justify-between">
+          <div>
+            <div className="project-meta flex justify-between items-center mb-4">
               <span className="tag-custom">Research Eng.</span>
-              <span className="project-date mono">2026.08 - Present</span>
+              <span className="project-date mono">2026.08 - 2026.09</span>
             </div>
             <div className="project-body">
               <h3>Exercise3D Multi-View Dataset Pipeline</h3>
-              <p>End-to-end pipeline converting synchronized triple-camera exercise video into camera poses, 3D joints, and parametric body fits. Processed 26 sequences / 78 camera views / 65,595 frames, with 24 of 26 sequences completed end-to-end under per-frame quality validation.</p>
+              <p>Built an end-to-end pipeline from synchronized triple-camera exercise video to camera poses, 3D joints, and parametric body fits using audio/PTS synchronization, fixed-camera bundle adjustment, and multi-view triangulation. Completed 26 sequences / 78 videos / 65,595 frames with per-frame quality validation.</p>
             </div>
           </div>
           <div className="project-footer">
@@ -220,26 +249,6 @@ export default function About() {
           </div>
         </div>
 
-        <div className="project-card project-card-featured flex flex-col justify-between">
-          <div>
-            <div className="project-meta flex justify-between items-center mb-4">
-              <span className="tag-custom">Research</span>
-              <span className="project-date mono">2026.06 - Present</span>
-            </div>
-            <div className="project-body">
-              <h3>Feed-Forward 3D/4D Reconstruction Study</h3>
-              <p>Independent literature study and research proposal on compact query-based and dynamic Gaussian reconstruction methods, including 3DGS, Deformable 3DGS, VGGT, C3G, and C4G.</p>
-            </div>
-          </div>
-          <div className="project-footer">
-            <div className="project-tech flex flex-wrap gap-1.5">
-              <span className="tech-badge">Feed-Forward Reconstruction</span>
-              <span className="tech-badge">Dynamic Gaussians</span>
-              <span className="tech-badge">Gaussian Splatting</span>
-            </div>
-          </div>
-        </div>
-
         <div className="project-card project-card-compact flex flex-col justify-between">
           <div>
             <div className="project-meta flex justify-between items-center mb-4">
@@ -248,7 +257,7 @@ export default function About() {
             </div>
             <div className="project-body">
               <h3>On-Device Human Pose Estimation</h3>
-              <p>Capstone design AI pipeline for real-time exercise posture coaching with on-device pose estimation, joint-angle features, and model-based feedback logic.</p>
+              <p>Leading the AI pipeline of a mobile exercise coaching system with on-device human pose estimation. Developing exercise-specific posture assessment using pose keypoints, joint-angle features, and model-based feedback logic.</p>
             </div>
           </div>
           <div className="project-footer">
@@ -359,6 +368,7 @@ export default function About() {
             <h4>Programming Languages</h4>
             <div className="skills-list">
               <span className="skill-tag">Python</span>
+              <span className="skill-tag">C</span>
               <span className="skill-tag">C++</span>
               <span className="skill-tag">C#</span>
               <span className="skill-tag">Java</span>
@@ -419,7 +429,7 @@ export default function About() {
         </div>
         
         <div>
-          <span className="mono" style={{ color: "var(--text-muted)", fontSize: "11px" }}>Last Updated: 2026.08.16</span>
+          <span className="mono" style={{ color: "var(--text-muted)", fontSize: "11px" }}>Last Updated: 2026.10.28</span>
         </div>
       </section>
     </div>
