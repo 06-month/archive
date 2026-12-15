@@ -33,12 +33,12 @@ export default function About() {
           <p className="profile-lead">
             Computer Engineering undergraduate at Hanbat National University,
             <br />
-            researching feed-forward 3D/4D scene reconstruction at Visual Intelligence Lab (VILAB), Yonsei University.
+            interested in feed-forward 3D/4D scene reconstruction and dynamic Gaussian representations.
           </p>
           <div className="profile-meta-list">
             <div>
               <span>Current Focus</span>
-              <strong>Online feed-forward 4D reconstruction · persistent Gaussians</strong>
+              <strong>Feed-forward 3D/4D scene reconstruction</strong>
             </div>
             <div>
               <span>Research Interests</span>
@@ -90,7 +90,7 @@ export default function About() {
         </div>
         <div className="hero-meta mt-8">
           <span style={{ fontSize: "11px", fontWeight: 600, color: "var(--text-secondary)" }}>
-            Hanbat National University / Computer Engineering · Undergraduate Researcher at VILAB, Yonsei University
+            Hanbat National University / Computer Engineering · Former Research Intern at Yonsei University and UNIST
           </span>
         </div>
       </section>
@@ -110,7 +110,7 @@ export default function About() {
               <p>
                 3D/4D Scene Representation
                 <br />
-                / VILAB, Yonsei University
+                / Hanbat National University
               </p>
             </div>
           </div>
@@ -132,20 +132,20 @@ export default function About() {
         
         <div className="timeline">
           <div className="timeline-item">
-            <div className="timeline-date">Sep. 2026 - Present</div>
-            <h4 className="timeline-title">Undergraduate Researcher</h4>
+            <div className="timeline-date">Sep. 2026 - Dec. 2026</div>
+            <h4 className="timeline-title">Research Intern</h4>
             <div className="timeline-subtitle">Visual Intelligence Lab (VILAB), Yonsei University</div>
             <p className="timeline-desc">
-              Advised by Prof. Youngjung Uh. Undergraduate research on feed-forward 3D/4D scene reconstruction.
+              Advised by Prof. Youngjung Uh. Worked on feed-forward 3D/4D scene reconstruction.
             </p>
           </div>
 
           <div className="timeline-item">
             <div className="timeline-date">Mar. 2026 - Jun. 2026</div>
-            <h4 className="timeline-title">Undergraduate Researcher</h4>
+            <h4 className="timeline-title">Research Intern</h4>
             <div className="timeline-subtitle">UNIST Vision &amp; Learning Lab (UVLL)</div>
             <p className="timeline-desc">
-              Advised by Prof. Seungryul Baek at Ulsan National Institute of Science and Technology. Undergraduate research on 3D hand pose estimation and 3D hand reconstruction.
+              Advised by Prof. Seungryul Baek at Ulsan National Institute of Science and Technology. Worked on 3D hand pose estimation and 3D hand reconstruction.
             </p>
           </div>
 
@@ -211,20 +211,21 @@ export default function About() {
         <div className="project-card project-card-featured flex flex-col justify-between">
           <div>
             <div className="project-meta flex justify-between items-center mb-4">
-              <span className="tag-custom">Research</span>
-              <span className="project-date mono">2026.09 - Present</span>
+              <span className="tag-custom">Capstone</span>
+              <span className="project-date mono">2026.03 - 2026.12</span>
             </div>
             <div className="project-body">
-              <h3>Online Dynamic Scene Reconstruction via Persistent 4D Gaussian Correction</h3>
-              <p>Investigating online feed-forward dynamic 4D Gaussian reconstruction from monocular RGB video by refining persistent query and Gaussian representations with sequential observations.</p>
+              <h3>On-Device Human Pose Estimation for Real-Time Exercise Posture Assessment</h3>
+              <p>Led the AI pipeline for a mobile exercise coaching system with on-device human pose estimation. Developed exercise-specific posture assessment using pose keypoints, joint angles, and model-based feedback.</p>
             </div>
           </div>
           <div className="project-footer">
             <div className="project-tech flex flex-wrap gap-1.5">
-              <span className="tech-badge">Feed-Forward Reconstruction</span>
-              <span className="tech-badge">Dynamic Gaussians</span>
-              <span className="tech-badge">Monocular Video</span>
+              <span className="tech-badge">On-Device</span>
+              <span className="tech-badge">Pose Estimation</span>
+              <span className="tech-badge">Mobile AI</span>
             </div>
+            <RepoLink href="https://github.com/06-month/BPT" />
           </div>
         </div>
 
@@ -236,7 +237,7 @@ export default function About() {
             </div>
             <div className="project-body">
               <h3>Exercise3D Multi-View Dataset Pipeline</h3>
-              <p>Built an end-to-end pipeline from synchronized triple-camera exercise video to camera poses, 3D joints, and parametric body fits using audio/PTS synchronization, fixed-camera bundle adjustment, and multi-view triangulation. Completed 26 sequences / 78 videos / 65,595 frames with per-frame quality validation.</p>
+              <p>Built an end-to-end pipeline from synchronized triple-camera video to camera poses, 3D joints, and body fits. Completed 26 sequences / 78 videos / 65,595 frames with per-frame quality validation.</p>
             </div>
           </div>
           <div className="project-footer">
@@ -246,27 +247,6 @@ export default function About() {
               <span className="tech-badge">Bundle Adjustment</span>
             </div>
             <RepoLink href="https://github.com/06-month/Exercise3D-Dataset-Pipeline" />
-          </div>
-        </div>
-
-        <div className="project-card project-card-compact flex flex-col justify-between">
-          <div>
-            <div className="project-meta flex justify-between items-center mb-4">
-              <span className="tag-custom">Capstone</span>
-              <span className="project-date mono">2026.03 - Present</span>
-            </div>
-            <div className="project-body">
-              <h3>On-Device Human Pose Estimation</h3>
-              <p>Leading the AI pipeline of a mobile exercise coaching system with on-device human pose estimation. Developing exercise-specific posture assessment using pose keypoints, joint-angle features, and model-based feedback logic.</p>
-            </div>
-          </div>
-          <div className="project-footer">
-            <div className="project-tech flex flex-wrap gap-1.5">
-              <span className="tech-badge">On-Device</span>
-              <span className="tech-badge">Pose Estimation</span>
-              <span className="tech-badge">Mobile AI</span>
-            </div>
-            <RepoLink href="https://github.com/06-month/BPT" />
           </div>
         </div>
 
@@ -429,7 +409,7 @@ export default function About() {
         </div>
         
         <div>
-          <span className="mono" style={{ color: "var(--text-muted)", fontSize: "11px" }}>Last Updated: 2026.10.28</span>
+          <span className="mono" style={{ color: "var(--text-muted)", fontSize: "11px" }}>Last Updated: 2026.12.15</span>
         </div>
       </section>
     </div>
